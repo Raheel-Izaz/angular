@@ -1,0 +1,92 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-100 p-6">
+  <div class="w-full max-w-8xl">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- LEFT SIDE : TABLE -->
+      <div class="bg-white rounded-lg shadow p-4">
+        <h2 class="text-lg font-semibold mb-4">Customer List</h2>
+
+        <div class="overflow-x-auto">
+          <table class="min-w-full border border-gray-200">
+            <thead class="bg-gray-100">
+              <tr>
+                <th class="border px-3 py-2 text-left">Id</th>
+                <th class="border px-3 py-2 text-left">Name</th>
+                <th class="border px-3 py-2 text-left">Email</th>
+                <th class="border px-3 py-2 text-left">Phone</th>
+                <th class="border px-3 py-2 text-left">City</th>
+                <th class="border px-3 py-2 text-left">Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (c of customerList; track c.id) {
+
+              <tr class="hover:bg-gray-50">
+                <td class="border px-3 py-2">{{c.id}}</td>
+                <td class="border px-3 py-2">{{c.name}}</td>
+                <td class="border px-3 py-2">{{c.email}}</td>
+                <td class="border px-3 py-2">{{c.phone}}</td>
+                <td class="border px-3 py-2">{{c.city}}</td>
+                <td class="border px-3 py-2">
+                  <button (click)="deleteCustomer(c.id)"
+                    class="bg-red-600 text-white px-2 py-1 rounded hover:bg-red-700 transition">
+                    Delete
+                  </button>
+                </td>
+              </tr>
+              }
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE : FORM -->
+      <div class="bg-white rounded-lg shadow p-4">
+        <h2 class="text-lg font-semibold mb-4">Add Student</h2>
+
+        <form class="space-y-4">
+
+          <div>
+            <label class="block text-sm font-medium mb-1">Name</label>
+            <input type="text" [(ngModel)]="customerObj.name" name="name"
+              class="w-full border rounded px-3 py-2 focus:outline-none focus:ring focus:ring-blue-300"
+              placeholder="Enter name" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-1">Email</label>
+            <input type="text" [(ngModel)]="customerObj.email" name="email"
+              class="w-full border rounded px-3 py-2 focus:outline-none focus:ring focus:ring-blue-300"
+              placeholder="Enter class" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-1">Phone</label>
+            <input type="number" [(ngModel)]="customerObj.phone" name="phone"
+              class="w-full border rounded px-3 py-2 focus:outline-none focus:ring focus:ring-blue-300"
+              placeholder="Enter age" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-1">City</label>
+            <input type="text" [(ngModel)]="customerObj.city" name="city"
+              class="w-full border rounded px-3 py-2 focus:outline-none focus:ring focus:ring-blue-300"
+              placeholder="Enter city" />
+          </div>
+
+          <div class="pt-2">
+            <button type="button" (click)="saveCustomer()"
+              class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition">
+              Submit
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+
+  </div>
+</div>
