@@ -1,0 +1,19 @@
+<h2>Book List</h2>
+
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Author</th>
+    </tr>
+    <!-- <pre>{{books | json  }}</pre> -->
+    <!-- @for (book of books$ | async ; track $index) { -->
+    @for (book of books ; track $index) {
+
+    <tr>
+        <td>{{book.title}}</td>
+        <td>{{book.description}}</td>
+        <td>{{book.author}}</td>
+    </tr>
+    }
+</table>
