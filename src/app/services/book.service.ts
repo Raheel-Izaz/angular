@@ -1,7 +1,8 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Book } from '../models/book';
+import { Book, BookCreateDTO } from '../models/book';
+import { Genre } from '../models/genre';
 
 @Injectable({
   providedIn: 'root',
@@ -9,15 +10,17 @@ import { Book } from '../models/book';
 export class BookService {
   private apiUrl = "https://localhost:7242/api/Admin"
 
-  constructor(private http: HttpClient) { }
+  private http = inject(HttpClient);
 
   getAllbooks(): Observable<Book[]> {
     return this.http.get<Book[]>(`${this.apiUrl}/getAllBooks`);
   }
 
+  addBook(book: BookCreateDTO): Observable<BookCreateDTO> {
+    return this.http.post<BookCreateDTO>(`${this.apiUrl}/addBook`, book);
+  }
 
-  
-  addBook(book: Book): Observable<Book> {
-    return this.http.post<Book>(`${this.apiUrl}/addBook`, book);
+  getGenres(): Observable<Genre[]> {
+    return this.http.get<Genre[]>(`${this.apiUrl}/getGenres`);
   }
 }
